@@ -472,7 +472,8 @@
       </div>
       <div>
         <button class="primary-button" onclick="signIn()">登入</button>
-        <button class="primary-button" onclick="signUp()">註冊</button>
+        <!-- 暫時關閉註冊功能 (2025/09/30) -->
+        <!--<button class="primary-button" onclick="signUp()">註冊</button>-->
       </div>
       <div id="auth-message"></div>
     </div>
@@ -618,7 +619,8 @@
   const manualOverrides = {
     'ymwymwymw@gmail.com': 'hsl(122.45,37.40%,74.31%)',    // 明顯綠色
     'spider.beef@gmail.com': 'hsl(206.86,89.74%,77.06%)',   // 明顯藍色  
-    'jmwmch@gmail.com': 'hsl(53.88,100.00%,80.78%)'         // 明顯黃色
+    'jmwmch@gmail.com': 'hsl(53.88,100.00%,80.78%)',         // 明顯黃色
+    'huangcm69@yahoo.com.tw': 'hsl(300, 70%, 85%)'    // 明顯粉紫色
   };
   
   // 先檢查是否為主要用戶
@@ -632,7 +634,6 @@
     'hsl(270, 75%, 85%)',  // 紫色
     'hsl(30, 85%, 75%)',   // 橙色
     'hsl(180, 70%, 80%)',  // 青色
-    'hsl(300, 80%, 80%)',  // 粉紫色
     'hsl(90, 65%, 75%)'    // 黃綠色
   ];
 
@@ -1406,7 +1407,11 @@ function createDayElement(date, dayShifts, dayOfWeek) {
 
       // 設定顏色
       if (currentUser && shift.userId === currentUser.uid) {
-        shiftItem.style.backgroundColor = "#c8e6c9";
+        // 使用用戶的專屬顏色，而不是固定的綠色
+        const userColor = getUserColor(shift.userEmail);
+        const textColor = getTextColor(userColor);
+        shiftItem.style.backgroundColor = userColor;
+        shiftItem.style.color = textColor;
         shiftItem.style.fontWeight = "bold";
       } else {
         const userColor = getUserColor(shift.userEmail);
